@@ -29,7 +29,7 @@ Updated 22 December 2026. Each finished item links to the change or the result, 
 
 **Done**
 
-- [x] Run the proof checker's seven portability checks on Apple Silicon and Linux ([#13](https://github.com/rattlelang/rattle/pull/13))
+- [x] Run the proof checker's eight portability checks on Apple Silicon and Linux ([#13](https://github.com/rattlelang/rattle/pull/13), [#17](https://github.com/rattlelang/rattle/pull/17))
 - [x] Test that proof reports tell finished, unfinished and stopped checks apart ([#2](https://github.com/rattlelang/rattle/pull/2))
 - [x] Show the values that made a check fail in its report ([#9](https://github.com/rattlelang/rattle/pull/9))
 - [x] Test on Linux that a new build of the checker doesn't reuse an older build's results ([#15](https://github.com/rattlelang/rattle/pull/15))
