@@ -50,10 +50,17 @@ jobs:
       - name: Check cache report controls
         working-directory: antt
         run: python3 tools/test-check-cache.py
-      - name: Check fresh reports without macOS cache support
+      - name: Compare two macOS builds sharing one cache
         if: runner.os == 'macOS'
         working-directory: antt
-        run: python3 tools/check-cache.py --expect-unavailable target/debug/antt
+        shell: bash
+        run: |
+          for n in 1 2; do
+            touch crates/antt/src/main.rs
+            cargo rustc --locked --offline -j 2 -p antt --bin antt -- -C link-arg=-Wl,-random_uuid
+            cp target/debug/antt "$RUNNER_TEMP/antt-$n"
+          done
+          python3 tools/check-cache.py "$RUNNER_TEMP/antt-1" "$RUNNER_TEMP/antt-2"
       - name: Compare two Linux builds sharing one cache
         if: runner.os == 'Linux'
         working-directory: antt
